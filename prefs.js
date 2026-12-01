@@ -498,6 +498,14 @@ const CodexBarPrefsPage = GObject.registerClass(
         const newProviders = [];
         for (const row of this._providerRows) {
           if (row._enabledSwitch.active) {
+            const panelDisplay = Object.fromEntries(
+              Object.entries(row._panelDisplayChecks).map(([key, check]) => [
+                key,
+                check.active,
+              ]),
+            );
+            if (!row._supportsPanelBalance) panelDisplay.balance = false;
+
             newProviders.push({
               id: row._id,
               name: row._name,
@@ -505,6 +513,7 @@ const CodexBarPrefsPage = GObject.registerClass(
               useApi: row._useApi,
               ...(row._source ? { source: row._source } : {}),
               ...(row._panelCheck.active ? { showInPanel: true } : {}),
+              panelDisplay,
               ...(row._workspaceEntry?.get_text().trim()
                 ? { workspaceId: row._workspaceEntry.get_text().trim() } : {}),
               ...(row._autoDiscovered ? { autoDiscovered: true } : {}),
@@ -551,6 +560,7 @@ const CodexBarPrefsPage = GObject.registerClass(
         row._id = activeData ? activeData.id : info.id;
         row._name = info.name;
         row._autoDiscovered = !!activeData?.autoDiscovered;
+        row._supportsPanelBalance = info.supportsPanelBalance === true || !isPredefined;
         const isOpenCode = info.id === "opencode" || info.id === "opencodego";
 
         // Which sources this row offers, and which one it starts on. Only
@@ -607,13 +617,49 @@ const CodexBarPrefsPage = GObject.registerClass(
         const panelCheck = new Gtk.CheckButton({
           label: _("Show in panel"),
           tooltip_text: _(
-            "Show this provider's usage windows as text in the top bar",
+            "Show this provider's usage in the top bar",
           ),
           active: !!activeData?.showInPanel,
         });
         panelCheck.connect("toggled", saveProviders);
         row._panelCheck = panelCheck;
         box.append(panelCheck);
+
+        const panelDisplayLabel = new Gtk.Label({
+          label: _("Panel contents"),
+          xalign: 0,
+          css_classes: ["caption"],
+          margin_top: 6,
+          margin_start: 18,
+        });
+        box.append(panelDisplayLabel);
+
+        const panelDisplayOptions = new Gtk.Box({
+          orientation: Gtk.Orientation.VERTICAL,
+          spacing: 4,
+          margin_start: 18,
+        });
+        const savedPanelDisplay = activeData?.panelDisplay || {};
+        row._panelDisplayChecks = {};
+        const panelDisplayChoices = [
+          ["primaryWindow", _("Show primary usage window")],
+          ["secondaryWindow", _("Show secondary usage window")],
+          ["windowLabels", _("Show window durations (for example 5h, 7d)")],
+          ["percentages", _("Show percentages")],
+          ["resetCountdown", _("Show reset countdown")],
+        ];
+        if (row._supportsPanelBalance)
+          panelDisplayChoices.push(["balance", _("Show balance or spend amount")]);
+        panelDisplayChoices.forEach(([key, label]) => {
+          const check = new Gtk.CheckButton({
+            label,
+            active: savedPanelDisplay[key] !== false,
+          });
+          check.connect("toggled", saveProviders);
+          row._panelDisplayChecks[key] = check;
+          panelDisplayOptions.append(check);
+        });
+        box.append(panelDisplayOptions);
 
         // Show the section the chosen source needs, and keep the command in
         // sync with it. A command the user has hand-edited is left alone -

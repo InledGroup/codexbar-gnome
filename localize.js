@@ -163,12 +163,32 @@ export const localizeDetail = (text, tr) => {
   return tr(text);
 };
 
-/** Panel text: "5h 7% · 7d 6% in 3h 9min". */
-export const formatPanelText = (usage, displayMode, elapsedSeconds, tr = (s) => s) => {
+/**
+ * Panel text: "5h 7% · 7d 6% in 3h 9min".
+ * Per-provider display preferences default to the full legacy display.
+ */
+export const formatPanelText = (
+  usage,
+  displayMode,
+  elapsedSeconds,
+  tr = (s) => s,
+  panelDisplay = {},
+) => {
   if (!usage) return "";
+  if (!panelDisplay || typeof panelDisplay !== "object") panelDisplay = {};
   const parts = [];
   let resetSeconds = null;
-  for (const tier of ["primary", "secondary"]) {
+  const windows = [
+    ["primary", panelDisplay.primaryWindow !== false],
+    ["secondary", panelDisplay.secondaryWindow !== false],
+  ];
+  const showWindowLabels = panelDisplay.windowLabels !== false;
+  const showPercentages = panelDisplay.percentages !== false;
+  const showResetCountdown = panelDisplay.resetCountdown !== false;
+  const showBalance = panelDisplay.balance !== false;
+
+  for (const [tier, enabled] of windows) {
+    if (!enabled) continue;
     const win = usage[tier];
     if (!win || win.usedPercent === undefined) continue;
     // Placeholder tiers (e.g. OpenRouter's balance) aren't usage windows.
@@ -176,17 +196,34 @@ export const formatPanelText = (usage, displayMode, elapsedSeconds, tr = (s) => 
     const used = Math.min(100, Math.max(0, parseFloat(win.usedPercent) || 0));
     const percent = Math.round(displayMode === "remaining" ? 100 - used : used);
     const hours = Math.round((win.windowSeconds || 0) / 3600);
-    const label = !hours ? "" : hours < 24 ? `${hours}h` : `${Math.round(hours / 24)}d`;
-    parts.push(label ? `${label} ${percent}%` : `${percent}%`);
-    if (resetSeconds === null) resetSeconds = (win.resetAfterSeconds || 0) - (elapsedSeconds || 0);
+    const label = !showWindowLabels || !hours
+      ? ""
+      : hours < 24
+        ? `${hours}h`
+        : `${Math.round(hours / 24)}d`;
+    const value = showPercentages ? `${percent}%` : "";
+    const metric = [label, value].filter(Boolean).join(" ");
+    if (metric) parts.push(metric);
+    if (
+      showResetCountdown &&
+      resetSeconds === null &&
+      win.resetAfterSeconds !== undefined &&
+      win.resetAfterSeconds !== null
+    ) {
+      resetSeconds = win.resetAfterSeconds - (elapsedSeconds || 0);
+    }
   }
-  if (parts.length > 0) {
+  if (parts.length > 0 || (showResetCountdown && resetSeconds > 0)) {
     let text = parts.join(" · ");
-    if (resetSeconds > 0) text += fill(tr(" in %s"), formatDuration(resetSeconds));
+    if (showResetCountdown && resetSeconds > 0) {
+      const countdown = fill(tr(" in %s"), formatDuration(resetSeconds));
+      text += text ? countdown : countdown.trimStart();
+    }
     return text;
   }
 
   // Balance-only providers (e.g. DeepSeek) or plain provider cost.
+  if (!showBalance) return "";
   const balance = usage.primary?.resetDescription?.match(/^\$[0-9.]+/);
   if (balance) return balance[0];
   if (Number.isFinite(usage.balanceUSD) && (displayMode === "remaining" || !usage.providerCost)) {

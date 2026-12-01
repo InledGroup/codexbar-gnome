@@ -1116,7 +1116,11 @@ export default class CodexBarExtension extends Extension {
     this._panelTextBox.visible = shown.length > 0;
     this._panelTextBox.destroy_all_children();
     if (this._percentLabel) {
-      this._percentLabel.visible = shown.length === 0 && hasPanelValue;
+      const panelDisplay = primaryProvider?.panelDisplay || {};
+      this._percentLabel.visible =
+        shown.length === 0 &&
+        hasPanelValue &&
+        panelDisplay.percentages !== false;
       this._percentLabel.set_text(
         `${formatPercent(Math.round(this._activePercent ?? 0))}%`,
       );
@@ -1168,14 +1172,21 @@ export default class CodexBarExtension extends Extension {
         );
       } else {
         const elapsed = (Date.now() - (entry.fetchedAt || Date.now())) / 1000;
-        const text =
-          formatPanelText(entry.data?.usage, displayMode, elapsed, _) || "–";
-        segment.add_child(
-          new St.Label({
-            text: logo ? text : `${provider.name} ${text}`,
-            y_align: Clutter.ActorAlign.CENTER,
-          }),
+        const text = formatPanelText(
+          entry.data?.usage,
+          displayMode,
+          elapsed,
+          _,
+          provider.panelDisplay || {},
         );
+        if (!logo || text) {
+          segment.add_child(
+            new St.Label({
+              text: logo ? text : text ? `${provider.name} ${text}` : provider.name,
+              y_align: Clutter.ActorAlign.CENTER,
+            }),
+          );
+        }
       }
       this._panelTextBox.add_child(segment);
     });

@@ -150,6 +150,12 @@ You can choose how metrics are displayed:
 - **Remaining**: Shows the percentage of quota left (default).
 - **Used**: Shows the percentage of quota consumed.
 
+Each provider can also be configured independently under **AI Providers**. Expand
+the provider and enable **Show in panel** to choose its top-bar contents: primary
+and secondary usage windows, their duration labels (such as `5h` or `7d`),
+percentages, reset countdowns, and balance or spend amounts. These options default
+to the current full display for existing provider configurations.
+
 ### OpenCode and OpenCode Go on Linux
 
 Open **CodexBar Preferences → AI Providers**, enable **OpenCode** or **OpenCode Go**,
