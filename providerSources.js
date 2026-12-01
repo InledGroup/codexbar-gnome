@@ -126,6 +126,7 @@ const DIRECT_PROVIDERS = [
     name: "Ollama Cloud",
     useApi: true,
     supportsDirectApi: true,
+    supportsPanelBalance: true,
     defaultCommand: "",
     detectCommands: ["ollama"],
   },
@@ -134,6 +135,7 @@ const DIRECT_PROVIDERS = [
     name: "OpenCode",
     useApi: true,
     supportsDirectApi: true,
+    supportsPanelBalance: true,
     defaultCommand: buildCliCommand("opencode", "auto"),
     detectCommands: ["opencode"],
   },
@@ -142,6 +144,7 @@ const DIRECT_PROVIDERS = [
     name: "OpenCode Go",
     useApi: true,
     supportsDirectApi: true,
+    supportsPanelBalance: true,
     defaultCommand: buildCliCommand("opencodego", "auto"),
     detectCommands: ["opencode"],
   },
@@ -160,7 +163,7 @@ const CLI_PROVIDER_DEFS = [
   { id: "antigravity", name: "Antigravity", source: "cli", detectCommands: ["agy"] },
   { id: "copilot", name: "Copilot", source: "api" },
   { id: "openrouter", name: "OpenRouter", source: "api" },
-  { id: "deepseek", name: "DeepSeek", source: "api" },
+  { id: "deepseek", name: "DeepSeek", source: "api", supportsPanelBalance: true },
   { id: "openai", name: "OpenAI", source: "api" },
   { id: "azureopenai", name: "Azure OpenAI", source: "api" },
   { id: "clinepass", name: "ClinePass", source: "api", detectCommands: ["cline"] },
@@ -239,12 +242,13 @@ const CLI_PROVIDER_DEFS = [
 
 export const PREDEFINED_PROVIDERS = [
   ...DIRECT_PROVIDERS,
-  ...CLI_PROVIDER_DEFS.map(({ id, name, source, detectCommands, detectPaths }) => ({
+  ...CLI_PROVIDER_DEFS.map(({ id, name, source, detectCommands, detectPaths, supportsPanelBalance }) => ({
     id,
     name,
     useApi: false,
     defaultCommand: buildCliCommand(id, source),
     ...(detectCommands ? { detectCommands } : {}),
     ...(detectPaths ? { detectPaths } : {}),
+    ...(supportsPanelBalance ? { supportsPanelBalance: true } : {}),
   })),
 ];

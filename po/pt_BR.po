@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CodexBar\n"
 "Report-Msgid-Bugs-To: https://github.com/InledGroup/codexbar-gnome/issues\n"
-"POT-Creation-Date: 2026-10-20 15:48-0300\n"
+"POT-Creation-Date: 2026-11-30 20:53+0000\n"
 "PO-Revision-Date: 2026-10-16 20:30-0300\n"
 "Last-Translator: Lucas Motta "
 "<104871819+lucaswotta@users.noreply.github.com>\n"
@@ -13,187 +13,284 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: extension.js:71 extension.js:114 extension.js:416 extension.js:559
+#: extension.js:169 extension.js:212 extension.js:688
 msgid "CodexBar"
 msgstr ""
 
-#: extension.js:348
+#: extension.js:234
+msgid "Refresh now"
+msgstr "Atualizar agora"
+
+#: extension.js:246
+msgid "Preferences"
+msgstr "Preferências"
+
+#: extension.js:760
 msgid "CodexBar (Refreshing...)"
 msgstr "CodexBar (atualizando...)"
 
-#: extension.js:433
+#: extension.js:861
 msgid "No token found in keyring"
 msgstr "Nenhum token encontrado no chaveiro"
 
-#: extension.js:453 adapters/OpenCodeConsoleFetcher.js:26
+#: extension.js:881 adapters/OpenCodeConsoleFetcher.js:26
 msgid "Weekly Window"
 msgstr "Janela semanal"
 
-#: extension.js:454 localize.js:122
+#: extension.js:882 localize.js:125
 #, javascript-format
 msgid "%d-Day Window"
 msgstr "Janela de %d dias"
 
-#: extension.js:457 localize.js:121
+#: extension.js:885 localize.js:124
 #, javascript-format
 msgid "%d-Hour Window"
 msgstr "Janela de %d horas"
 
-#: extension.js:460
+#: extension.js:888
 msgid "Usage Window"
 msgstr "Janela de uso"
 
-#: extension.js:476
+#: extension.js:904
 msgid "Unknown API error"
 msgstr "Erro desconhecido da API"
 
-#: extension.js:484
+#: extension.js:912
 msgid "No command configured"
 msgstr "Nenhum comando configurado"
 
-#: extension.js:542
+#: extension.js:971
 msgid "Unknown CLI error"
 msgstr "Erro desconhecido da CLI"
 
-#: extension.js:737
+#: extension.js:1221
+#, fuzzy
+msgid "Add Provider..."
+msgstr "Provedores de IA"
+
+#: extension.js:1225
+#, fuzzy
+msgid "Usage Dashboard"
+msgstr "Painel web"
+
+#: extension.js:1228
+msgid "Status Page"
+msgstr ""
+
+#: extension.js:1231
+#, fuzzy
+msgid "Refresh Now"
+msgstr "Atualizar agora"
+
+#: extension.js:1239
+#, fuzzy
+msgid "About CodexBar"
+msgstr "Bem-vindo ao CodexBar!"
+
+#: extension.js:1262
+#, fuzzy
+msgid "Version"
+msgstr "Sessão"
+
+#: extension.js:1264
+msgid ""
+"AI provider usage in the GNOME panel.\n"
+"Based on CodexBar by @steipete. MIT-INLED licence."
+msgstr ""
+
+#: extension.js:1271
+msgid "This extension"
+msgstr ""
+
+#: extension.js:1272
+#, fuzzy
+msgid "codexbar CLI"
+msgstr "1. CLI do CodexBar  "
+
+#: extension.js:1273
+msgid "Upstream on extensions.gnome.org"
+msgstr ""
+
+#: extension.js:1274
+msgid "License"
+msgstr ""
+
+#: extension.js:1285
+msgid "Close"
+msgstr ""
+
+#: extension.js:1384 extension.js:1404
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: extension.js:780
+#: extension.js:1464
 msgid "No providers configured. Click settings."
 msgstr "Nenhum provedor configurado. Abra as configurações."
 
-#: extension.js:789
+#: extension.js:1473
 msgid "Loading data..."
 msgstr "Carregando dados..."
 
-#: extension.js:800
+#: extension.js:1484
 #, javascript-format
 msgid "Error: %s"
 msgstr "Erro: %s"
 
-#: extension.js:808
+#: extension.js:1492
 msgid "Stderr:"
 msgstr "Stderr:"
 
-#: extension.js:834
+#: extension.js:1518
 msgid "Invalid JSON format (missing usage)"
 msgstr "JSON inválido (falta o campo usage)"
 
-#: extension.js:881
+#: extension.js:1565
 #, javascript-format
 msgid "Updated %s"
 msgstr "Atualizado %s"
 
-#: extension.js:906
+#: extension.js:1573
+msgid "Showing last known values"
+msgstr ""
+
+#: extension.js:1602
 msgid "Credits"
 msgstr "Créditos"
 
-#: extension.js:909 extension.js:1083
+#: extension.js:1605 extension.js:1800
 msgid "Balance"
 msgstr "Saldo"
 
-#: extension.js:917
+#: extension.js:1613
 msgid "Code review"
 msgstr "Code review"
 
-#: extension.js:940
+#: extension.js:1635
 #, javascript-format
 msgid "%s%% left"
 msgstr "%s%% restante"
 
-#: extension.js:941
+#: extension.js:1636
 #, javascript-format
 msgid "%s%% used"
 msgstr "%s%% usado"
 
-#: extension.js:1003
+#: extension.js:1721
 #, javascript-format
 msgid "%d%% in reserve"
 msgstr "%d%% de folga"
 
-#: extension.js:1004
+#: extension.js:1722
 #, javascript-format
 msgid "%d%% over pace"
 msgstr "%d%% acima do ritmo"
 
-#: extension.js:1011
+#: extension.js:1729
 msgid "Lasts until reset"
 msgstr "Dura até zerar"
 
-#: extension.js:1012
+#: extension.js:1730
 msgid "May run out before reset"
 msgstr "Pode acabar antes de zerar"
 
-#: extension.js:1038
+#: extension.js:1755
 msgid "Limit reset credits"
 msgstr "Créditos de reset de limite"
 
-#: extension.js:1046
+#: extension.js:1763
 msgid "1 available"
 msgstr "1 disponível"
 
-#: extension.js:1047
+#: extension.js:1764
 #, javascript-format
 msgid "%d available"
 msgstr "%d disponíveis"
 
-#: extension.js:1060
+#: extension.js:1777
 msgid "Zen balance"
 msgstr "Saldo Zen"
 
-#: extension.js:1071
+#: extension.js:1788
 msgid "No active OpenCode Go subscription in this workspace."
 msgstr "Não há uma assinatura ativa do OpenCode Go neste espaço de trabalho."
 
-#: extension.js:1299 extension.js:1306
+#: extension.js:1871
+msgid "Local cost estimate"
+msgstr ""
+
+#: extension.js:1881
+#, javascript-format
+msgid "%s tokens"
+msgstr ""
+
+#: extension.js:1894
+msgid "Today"
+msgstr ""
+
+#: extension.js:1896 adapters/OpenCodeConsoleFetcher.js:56
+msgid "Last 30 days"
+msgstr "Últimos 30 dias"
+
+#: extension.js:1898
+msgid "All time"
+msgstr ""
+
+#: extension.js:1981
+msgid "Chart"
+msgstr ""
+
+#: extension.js:2016
+msgid "Hover or focus a bar for details"
+msgstr ""
+
+#: extension.js:2162 extension.js:2182
 msgid "Copy"
 msgstr "Copiar"
 
-#: extension.js:1304
+#: extension.js:2167
 msgid "Copied!"
 msgstr "Copiado!"
 
-#: extension.js:1337
+#: extension.js:2214
 msgid "Welcome to CodexBar!"
 msgstr "Bem-vindo ao CodexBar!"
 
-#: extension.js:1350
+#: extension.js:2228
 msgid "Language:"
 msgstr "Idioma:"
 
-#: extension.js:1377
+#: extension.js:2255
 msgid "Please configure your system dependencies:"
 msgstr "Configure as dependências do sistema:"
 
-#: extension.js:1392 extension.js:1434 extension.js:1482
-msgid "Installed"
-msgstr "Instalado"
-
-#: extension.js:1392
-msgid "Missing"
-msgstr "Ausente"
-
-#: extension.js:1396
+#: extension.js:2271
 msgid "1. CodexBar CLI  "
 msgstr "1. CLI do CodexBar  "
 
-#: extension.js:1410
+#: extension.js:2277 extension.js:2314 extension.js:2362
+msgid "Installed"
+msgstr "Instalado"
+
+#: extension.js:2278
+msgid "Missing"
+msgstr "Ausente"
+
+#: extension.js:2284
 msgid "Required to query AI usage metrics."
 msgstr "Necessária para consultar o uso das IAs."
 
-#: extension.js:1435
+#: extension.js:2308
+msgid "2. Cookie Importer  "
+msgstr "2. Importador de cookies  "
+
+#: extension.js:2316
 msgid ""
 "Optional (only for codex users and only if you want not to find and copy "
 "manually a cookie value)"
 msgstr ""
 "Opcional (só para quem usa Codex e não quer copiar o cookie manualmente)"
 
-#: extension.js:1439
-msgid "2. Cookie Importer  "
-msgstr "2. Importador de cookies  "
-
-#: extension.js:1453
+#: extension.js:2325
 msgid ""
 "Enables browser auto cookie extraction for Codex (ChatGPT). This cookie is "
 "used to authenticate on the usage api of OpenAI"
@@ -201,15 +298,15 @@ msgstr ""
 "Extrai automaticamente o cookie do Codex (ChatGPT) do navegador. Esse cookie "
 "autentica na API de uso da OpenAI"
 
-#: extension.js:1483
-msgid "Optional (for Antigravity)"
-msgstr "Opcional (para o Antigravity)"
-
-#: extension.js:1487
+#: extension.js:2356
 msgid "3. AGY Server Certificate Trust Helper  "
 msgstr "3. Assistente de certificado do servidor AGY  "
 
-#: extension.js:1501
+#: extension.js:2364
+msgid "Optional (for Antigravity)"
+msgstr "Opcional (para o Antigravity)"
+
+#: extension.js:2373
 msgid ""
 "Required to trust the local Antigravity server certificate. Requires "
 "privilegie elevation"
@@ -217,51 +314,51 @@ msgstr ""
 "Necessário para confiar no certificado do servidor local do Antigravity. "
 "Pede privilégio de administrador"
 
-#: extension.js:1523
+#: extension.js:2393
 msgid "Get Started!"
 msgstr "Começar!"
 
-#: prefs.js:34
+#: prefs.js:35
 msgid "Direct API (session cookies)"
 msgstr "API direta (cookies de sessão)"
 
-#: prefs.js:35
+#: prefs.js:36
 msgid "Auto"
 msgstr "Automático"
 
-#: prefs.js:36
+#: prefs.js:37
 msgid "Web dashboard"
 msgstr "Painel web"
 
-#: prefs.js:37
+#: prefs.js:38
 msgid "Local CLI"
 msgstr "CLI local"
 
-#: prefs.js:38
+#: prefs.js:39
 msgid "OAuth"
 msgstr "OAuth"
 
-#: prefs.js:41
+#: prefs.js:42
 msgid "Provider API (via CLI)"
 msgstr "API do provedor (via CLI)"
 
-#: prefs.js:52
+#: prefs.js:53
 msgid "General"
 msgstr "Geral"
 
-#: prefs.js:77
+#: prefs.js:78
 msgid "Developer & Testing Options"
 msgstr "Opções de desenvolvimento e teste"
 
-#: prefs.js:79
+#: prefs.js:80
 msgid "Simulate custom CLI outputs and view debug logs."
 msgstr "Simule saídas da CLI e veja logs de depuração."
 
-#: prefs.js:84
+#: prefs.js:85
 msgid "Test with Custom CLI Output"
 msgstr "Testar com saída personalizada da CLI"
 
-#: prefs.js:86
+#: prefs.js:87
 msgid ""
 "Simulate Codexbar-CLI outputs to test providers or other things and see how "
 "the extension renders the data"
@@ -269,23 +366,23 @@ msgstr ""
 "Simule saídas da codexbar-cli para testar provedores e ver como a extensão "
 "exibe os dados"
 
-#: prefs.js:99
+#: prefs.js:100
 msgid "Simulated Provider Name"
 msgstr "Nome do provedor simulado"
 
-#: prefs.js:111
+#: prefs.js:112
 msgid "Codexbar-CLI custom output"
 msgstr "Saída personalizada da codexbar-cli"
 
-#: prefs.js:112
+#: prefs.js:113
 msgid "Paste the raw JSON output to test"
 msgstr "Cole a saída JSON bruta para testar"
 
-#: prefs.js:162
+#: prefs.js:163
 msgid "Contribute & Contact"
 msgstr "Contribuir e contato"
 
-#: prefs.js:164
+#: prefs.js:165
 msgid ""
 "Enjoy the community of Codexbar contributors and other Inled projects. We "
 "are waiting for you!"
@@ -293,94 +390,94 @@ msgstr ""
 "Participe da comunidade de colaboradores do CodexBar e de outros projetos da "
 "Inled. Estamos esperando você!"
 
-#: prefs.js:169
+#: prefs.js:170
 msgid "Add a New Provider"
 msgstr "Adicionar um novo provedor"
 
-#: prefs.js:171
+#: prefs.js:172
 msgid "Help the community by submitting a Pull Request on GitHub"
 msgstr "Ajude a comunidade enviando um Pull Request no GitHub"
 
-#: prefs.js:191
+#: prefs.js:192
 msgid "Leave a Review"
 msgstr "Deixe uma avaliação"
 
-#: prefs.js:193
+#: prefs.js:194
 msgid "Rate the extension on EGO or share on social media."
 msgstr "Avalie a extensão no EGO ou compartilhe nas redes sociais."
 
-#: prefs.js:213
+#: prefs.js:214
 msgid "Contact Inled"
 msgstr "Fale com a Inled"
 
-#: prefs.js:214
+#: prefs.js:215
 msgid "Questions? Suggestions? Write to us at hi@inled.es"
 msgstr "Dúvidas? Sugestões? Escreva para hi@inled.es"
 
-#: prefs.js:232
+#: prefs.js:233
 msgid "Visit inled.es"
 msgstr "Visite inled.es"
 
-#: prefs.js:234
+#: prefs.js:235
 msgid "Discover more tools and projects that might interest you!"
 msgstr "Conheça outras ferramentas e projetos que podem interessar você!"
 
-#: prefs.js:251
+#: prefs.js:252
 msgid "Join the Community"
 msgstr "Entre na comunidade"
 
-#: prefs.js:252
+#: prefs.js:253
 msgid "¡We have new Discord and Matrix channels!"
 msgstr "Temos novos canais no Discord e no Matrix!"
 
-#: prefs.js:331
+#: prefs.js:332
 msgid "Settings"
 msgstr "Configurações"
 
-#: prefs.js:335
+#: prefs.js:336
 msgid "Refresh Interval (minutes)"
 msgstr "Intervalo de atualização (minutos)"
 
-#: prefs.js:352
+#: prefs.js:353
 msgid "Display Mode"
 msgstr "Modo de exibição"
 
-#: prefs.js:354
+#: prefs.js:355
 msgid "Used"
 msgstr "Usado"
 
-#: prefs.js:354
+#: prefs.js:355
 msgid "Remaining"
 msgstr "Restante"
 
-#: prefs.js:367
+#: prefs.js:368
 msgid "Language"
 msgstr "Idioma"
 
-#: prefs.js:384
+#: prefs.js:385
 msgid "Show Provider Logos"
 msgstr "Mostrar logos dos provedores"
 
-#: prefs.js:386
+#: prefs.js:387
 msgid "Display the logo of each AI provider in the selection tabs"
 msgstr "Mostra o logo de cada provedor nas abas"
 
-#: prefs.js:399
+#: prefs.js:400
 msgid "Show Usage Pacing"
 msgstr "Mostrar ritmo de uso"
 
-#: prefs.js:401
+#: prefs.js:402
 msgid ""
 "Display weekly pacing estimates (reserve or over pace) for large windows"
 msgstr ""
 "Mostra a estimativa de ritmo semanal (folga ou acima do ritmo) nas janelas "
 "longas"
 
-#: prefs.js:414
+#: prefs.js:415
 msgid "Show Provider Details"
 msgstr "Mostrar detalhes do provedor"
 
-#: prefs.js:416
+#: prefs.js:417
 msgid ""
 "Display the extra detail sections reported by the provider CLI (credits, "
 "spend history, rate limits)"
@@ -402,52 +499,80 @@ msgstr ""
 "cookies de sessão do chaveiro; as outras opções rodam a codexbar-cli com "
 "esse --source. O Antigravity também precisa do plugin."
 
-#: prefs.js:511 prefs.js:550
+#: prefs.js:553 prefs.js:593
 msgid "Enabled"
 msgstr "Ativado"
 
-#: prefs.js:511 prefs.js:550
+#: prefs.js:553 prefs.js:593
 msgid "Disabled"
 msgstr "Desativado"
 
-#: prefs.js:567
+#: prefs.js:614
 msgid "Show in panel"
 msgstr "Mostrar no painel"
 
-#: prefs.js:569
-msgid "Show this provider's usage windows as text in the top bar"
-msgstr "Mostra as janelas de uso deste provedor como texto na barra superior"
+#: prefs.js:616
+msgid "Show this provider's usage in the top bar"
+msgstr "Mostra o uso deste provedor na barra superior"
 
-#: prefs.js:598
+#: prefs.js:625
+msgid "Panel contents"
+msgstr "Conteúdo do painel"
+
+#: prefs.js:641
+msgid "Show primary usage window"
+msgstr "Mostrar a janela de uso principal"
+
+#: prefs.js:642
+msgid "Show secondary usage window"
+msgstr "Mostrar a janela de uso secundária"
+
+#: prefs.js:643
+msgid "Show window durations (for example 5h, 7d)"
+msgstr "Mostrar a duração das janelas (por exemplo, 5h, 7d)"
+
+#: prefs.js:644
+msgid "Show percentages"
+msgstr "Mostrar porcentagens"
+
+#: prefs.js:645
+msgid "Show reset countdown"
+msgstr "Mostrar a contagem regressiva para o reset"
+
+#: prefs.js:646
+msgid "Show balance or spend amount"
+msgstr "Mostrar o saldo ou o valor gasto"
+
+#: prefs.js:680
 msgid "Connection:"
 msgstr "Conexão:"
 
-#: prefs.js:631
+#: prefs.js:713
 msgid "__Host-console_session=…"
 msgstr "__Host-console_session=…"
 
-#: prefs.js:632
+#: prefs.js:714
 msgid "Authentication Cookie (starts with __Secure...)"
 msgstr "Cookie de autenticação (começa com __Secure...)"
 
-#: prefs.js:646
+#: prefs.js:728
 msgid "Auto-Login from Browser"
 msgstr "Login automático pelo navegador"
 
-#: prefs.js:649
+#: prefs.js:731
 msgid "Extract session cookies from Chrome, Brave, or Edge for this provider."
 msgstr "Extrai cookies de sessão do Chrome, Brave ou Edge para este provedor."
 
-#: prefs.js:672
+#: prefs.js:754
 msgid "Session Cookies:"
 msgstr "Cookies de sessão:"
 
-#: prefs.js:681
+#: prefs.js:763
 msgid "Workspace ID (org_… or wrk_…; optional for a single workspace)"
 msgstr ""
 "ID do espaço de trabalho (org_… ou wrk_…; opcional se houver apenas um)"
 
-#: prefs.js:689
+#: prefs.js:771
 msgid ""
 "Sign in at opencode.ai/console, then import cookies. With multiple "
 "workspaces, copy the workspace ID from the Console URL."
@@ -455,98 +580,143 @@ msgstr ""
 "Entre em opencode.ai/console e importe os cookies. Se houver vários espaços "
 "de trabalho, copie o ID da URL do Console."
 
-#: prefs.js:697
+#: prefs.js:779
 msgid "Manual entry: Paste your session cookies here."
 msgstr "Entrada manual: cole aqui os cookies de sessão."
 
-#: prefs.js:710
+#: prefs.js:792
 msgid "CLI Command (e.g. codexbar --provider ...)"
 msgstr "Comando da CLI (ex.: codexbar --provider ...)"
 
-#: prefs.js:718
+#: prefs.js:800
 msgid "CLI Command:"
 msgstr "Comando da CLI:"
 
-#: prefs.js:723
+#: prefs.js:805
 msgid "Reset Default"
 msgstr "Restaurar padrão"
 
-#: prefs.js:809
+#: prefs.js:835
+msgid "Antigravity requires the 'lsof' utility to detect the local "
+msgstr ""
+
+#: prefs.js:852
 msgid ""
 "Antigravity requires a trusted local SSL certificate to work. Install the "
 "helper shown on the welcome screen; it installs to /usr/local/libexec and "
 "asks for admin rights only to add the certificate."
 msgstr ""
 "O Antigravity precisa de um certificado SSL local confiável. Instale o "
-"helper mostrado na tela de boas-vindas; ele é instalado em "
-"/usr/local/libexec e pede permissão de administrador apenas para adicionar "
-"o certificado."
+"helper mostrado na tela de boas-vindas; ele é instalado em /usr/local/"
+"libexec e pede permissão de administrador apenas para adicionar o "
+"certificado."
 
-#: extension.js:235
-msgid "Refresh now"
-msgstr "Atualizar agora"
-
-#: extension.js:243
-msgid "Preferences"
-msgstr "Preferências"
-
-#: prefs.js:787
+#: prefs.js:875
 msgid "Remove Provider"
 msgstr "Remover provedor"
 
-#: prefs.js:809
+#: prefs.js:1045
+#, fuzzy
+msgid "Show all providers"
+msgstr "Mostrar logos dos provedores"
+
+#: prefs.js:1047
+#, fuzzy
+msgid "More providers"
+msgstr "Provedores de IA"
+
+#: prefs.js:1049
+msgid ""
+"Browse the complete Linux-capable list without making this page gigantic"
+msgstr ""
+
+#: prefs.js:1056
 msgid "Add Custom Provider"
 msgstr "Adicionar provedor personalizado"
 
-#: prefs.js:810
+#: prefs.js:1057
 msgid "The extension should parse it correctly."
 msgstr "A extensão deve interpretar corretamente."
 
-#: prefs.js:821
+#: prefs.js:1068
 msgid "New Provider"
 msgstr "Novo provedor"
 
-#: prefs.js:822
+#: prefs.js:1069
 msgid "Enter the details for your custom AI provider."
 msgstr "Informe os dados do seu provedor de IA personalizado."
 
-#: prefs.js:833
+#: prefs.js:1080
 msgid "Provider Name (e.g. MyLocalModel)"
 msgstr "Nome do provedor (ex.: MeuModeloLocal)"
 
-#: prefs.js:838
+#: prefs.js:1085
 msgid "Command (e.g. codexbar --provider ...)"
 msgstr "Comando (ex.: codexbar --provider ...)"
 
-#: prefs.js:843
+#: prefs.js:1090
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: prefs.js:844
+#: prefs.js:1091
 msgid "Add"
 msgstr "Adicionar"
 
-#: prefs.js:890
+#: prefs.js:1128
+msgid "Detect installed providers"
+msgstr ""
+
+#: prefs.js:1130
+msgid ""
+"Checks installed provider CLIs and enables them in codexbar. Existing rows "
+"are left unchanged."
+msgstr ""
+
+#: prefs.js:1136
+msgid "Scan again"
+msgstr ""
+
+#: prefs.js:1141
+msgid "Detecting installed providers..."
+msgstr ""
+
+#: prefs.js:1186
+#, fuzzy
+msgid "Panel Provider"
+msgstr "Novo provedor"
+
+#: prefs.js:1188
+msgid ""
+"Provider whose usage fills the panel icon; Automatic tracks the first "
+"enabled one"
+msgstr ""
+
+#: prefs.js:1195
+#, fuzzy
+msgid "Automatic"
+msgstr "Automático"
+
+#: prefs.js:1223
 msgid "Maintenance"
 msgstr "Manutenção"
 
-#: prefs.js:894
+#: prefs.js:1227
 msgid "Show Welcome Screen"
 msgstr "Mostrar tela de boas-vindas"
 
-#: prefs.js:895
+#: prefs.js:1228
 msgid "Reset first-run state"
 msgstr "Voltar ao estado de primeira execução"
 
-#: prefs.js:930 prefs.js:944
+#: prefs.js:1263 prefs.js:1277
 msgid "OK"
 msgstr "OK"
 
-#: prefs.js:937
+#: prefs.js:1270
 msgid "Cookie Importer Missing"
 msgstr "Importador de cookies ausente"
 
-#: prefs.js:939
+#: prefs.js:1272
 msgid ""
 "Install scripts/codexbar-cookie-importer from the CodexBar GNOME repository "
 "into ~/.local/bin and make it executable. It requires openssl, sqlite3, and "
@@ -556,11 +726,11 @@ msgstr ""
 "~/.local/bin e dê permissão de execução. Requer openssl, sqlite3 e secret-"
 "tool."
 
-#: prefs.js:990
+#: prefs.js:1323
 msgid "Timeout"
 msgstr "Tempo esgotado"
 
-#: prefs.js:992
+#: prefs.js:1325
 msgid ""
 "The cookie importer is taking too long. Please ensure your browser is closed "
 "and try again."
@@ -568,73 +738,73 @@ msgstr ""
 "O importador de cookies está demorando demais. Feche o navegador e tente de "
 "novo."
 
-#: prefs.js:1026
+#: prefs.js:1359
 msgid "Import Failed"
 msgstr "Falha na importação"
 
-#: prefs.js:1032
+#: prefs.js:1365
 msgid "Cookies imported successfully!"
 msgstr "Cookies importados com sucesso!"
 
-#: prefs.js:1038
+#: prefs.js:1371
 msgid "The importer returned no data."
 msgstr "O importador não retornou dados."
 
-#: prefs.js:1042
+#: prefs.js:1375
 msgid "Error"
 msgstr "Erro"
 
-#: prefs.js:1052
+#: prefs.js:1385
 msgid "Unexpected Error"
 msgstr "Erro inesperado"
 
-#: localize.js:71
+#: localize.js:74
 msgid "Cloud credits"
 msgstr "Créditos na nuvem"
 
-#: localize.js:72
+#: localize.js:75
 msgid "Session"
 msgstr "Sessão"
 
-#: localize.js:73
+#: localize.js:76
 msgid "Weekly"
 msgstr "Semanal"
 
-#: localize.js:74
+#: localize.js:77
 msgid "Monthly"
 msgstr "Mensal"
 
-#: localize.js:110
+#: localize.js:113
 #, javascript-format
 msgid "Resets at %s (in %s)"
 msgstr "Zera às %s (em %s)"
 
-#: localize.js:112
+#: localize.js:115
 #, javascript-format
 msgid "Resets %s at %s (in %s)"
 msgstr "Zera dia %s às %s (em %s)"
 
-#: localize.js:130
+#: localize.js:133
 #, javascript-format
 msgid "%s · %d hours"
 msgstr "%s · %d horas"
 
-#: localize.js:132
+#: localize.js:135
 #, javascript-format
 msgid "%s · weekly"
 msgstr "%s · semanal"
 
-#: localize.js:151
+#: localize.js:154
 #, javascript-format
 msgid "%s of %s remaining"
 msgstr "%s de %s restantes"
 
-#: localize.js:157
+#: localize.js:160
 #, javascript-format
 msgid "Expires %s"
 msgstr "Expira em %s"
 
-#: localize.js:182
+#: localize.js:219
 #, javascript-format
 msgid " in %s"
 msgstr " em %s"
@@ -650,10 +820,6 @@ msgstr "Janela de 5 horas"
 #: adapters/OpenCodeConsoleFetcher.js:26
 msgid "Monthly Window"
 msgstr "Janela mensal"
-
-#: adapters/OpenCodeConsoleFetcher.js:56
-msgid "Last 30 days"
-msgstr "Últimos 30 dias"
 
 #: adapters/OpenCodeConsoleFetcher.js:73
 msgid "Sign in to OpenCode Console and import its session cookies."
