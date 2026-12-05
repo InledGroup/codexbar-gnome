@@ -73,4 +73,5 @@ jobs:
           license: MIT
           asset-url: https://github.com/${{ github.repository }}/releases/download/${{ steps.ver.outputs.tag }}/codexbar@inled.es.shell-extension.zip
           notes: "Release ${{ steps.ver.outputs.tag }}"
+          store-url: https://pulsar-store.pages.dev
           wait: 'true'
