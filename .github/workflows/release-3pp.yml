@@ -40,10 +40,14 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.ver.outputs.tag }}
         run: |
-          gh release create "$TAG" codexbar@inled.es.shell-extension.zip \
-            --title "CodexBar $TAG" \
-            --notes "Automated release from commit ${{ github.sha }}" \
-            --verify-tag=false
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" codexbar@inled.es.shell-extension.zip --clobber
+          else
+            gh release create "$TAG" codexbar@inled.es.shell-extension.zip \
+              --title "CodexBar $TAG" \
+              --notes "Automated release from commit ${{ github.sha }}" \
+              --verify-tag=false
+          fi
 
       - name: Detect publish kind (new vs update)
         id: kind
