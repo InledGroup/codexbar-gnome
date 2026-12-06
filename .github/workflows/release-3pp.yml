@@ -52,7 +52,7 @@ jobs:
       - name: Detect publish kind (new vs update)
         id: kind
         run: |
-          if curl -fsSL https://3pp.inled.es/index.json | grep -q '"codexbar@inled.es"'; then
+          if curl -fsSL -o /dev/null "https://raw.githubusercontent.com/InledGroup/store/main/packages/codexbar@inled.es/package.json"; then
             echo "value=update" >> "$GITHUB_OUTPUT"
           else
             echo "value=new" >> "$GITHUB_OUTPUT"
