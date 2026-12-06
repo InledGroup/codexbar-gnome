@@ -74,7 +74,9 @@ mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/InledGroup
 ## [RECOMMENDED] Install from 3pp store using AppInstall or PKM  
 3pp is a new type of store, created as the third party package store for Inled contributors. **Al packages are reviewed by an AI agent and Virustotal before publishing**, and the report is available on the package website. You can also create an account on [3pp.inled.es](https://3pp.inled.es/) and start publishing. Inled website has mroe than 700 visitors. Or you can set up your 3pp package repo on your own Github. 3pp package repos are designed to be the next genetarion of repos, static, all on Github, no server required, no server maintenance, 100% free.  
 **Download**
-[https://3pp.inled.es/package/codexbar%40inled.es/](https://3pp.inled.es/package/codexbar%40inled.es/)
+[https://3pp.inled.es/package/codexbar%40inled.es/](https://3pp.inled.es/package/codexbar%40inled.es/)  
+
+**Every update is built on GH Actions and pushed to 3pp from the action runner, so there are not packages from my PC**
 
 ### From EGO (outdated.)
 You can download it from the official GNOME store. It takes longer to be updated and published or sent for review.  
