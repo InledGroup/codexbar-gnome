@@ -2,7 +2,7 @@
 
 > FEATURED on Codexbar Official repo!
 
-The best GNOME Shell extension to use Codexbar. The most used Codexbar port for GNOME. Feel free to contribute and join our community (links below)
+The best GNOME Shell extension to use Codexbar. The most used Codexbar port for GNOME. Feel free to contribute and join our community (links below). **New changes, see the installation section**
 
 ![CodexBar Panel](<demo.gif>)    
 (TO DO: Update this image)
@@ -69,13 +69,19 @@ mkdir -p ~/.local/bin && curl -fsSL https://raw.githubusercontent.com/InledGroup
 ```
 
 
-## Installation
+## Installation  
 
-### From EGO (outdated. update coming soon)
-You can download it from the official GNOME store. It takes longer to be updated.
+## [RECOMMENDED] Install from 3pp store using AppInstall or PKM  
+3pp is a new type of store, created as the third party package store for Inled contributors. **Al packages are reviewed by an AI agent and Virustotal before publishing**, and the report is available on the package website. You can also create an account on [3pp.inled.es](https://3pp.inled.es/) and start publishing. Inled website has mroe than 700 visitors. Or you can set up your 3pp package repo on your own Github. 3pp package repos are designed to be the next genetarion of repos, static, all on Github, no server required, no server maintenance, 100% free.  
+**Download**
+[https://3pp.inled.es/package/codexbar%40inled.es/](https://3pp.inled.es/package/codexbar%40inled.es/)
+
+### From EGO (outdated.)
+You can download it from the official GNOME store. It takes longer to be updated and published or sent for review.  
+**Important**: Since Codexbar on EGO is usually updated, any error related to it should be tested on the new version hosted here or in 3pp.
 [https://extensions.gnome.org/extension/9841/codexbar/](https://extensions.gnome.org/extension/9841/codexbar/)
 
-### From Github  
+### From Github (not recommended, without auto-updates)
 1. Clone or fork the repo
 2. Run the `./install` script
 3. - On Wayland:
@@ -83,8 +89,6 @@ You can download it from the official GNOME store. It takes longer to be updated
       - **For fast development and iteration**: Run `dbus-run-session gnome-shell --wayland --devkit`. You need to have installed Mutter Devkit
    - On X11: `Alt+F2` and type `r` and press enter.
 
-### From Pulsar Store  
-[Coming soon](https://store-os.inled.es)
 
 ## Configuration
 
