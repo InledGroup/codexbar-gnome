@@ -2,7 +2,7 @@
 
 > FEATURED on Codexbar Official repo!
 
-The best GNOME Shell extension to use Codexbar. The most used Codexbar port for GNOME. Feel free to contribute and join our community (links below). **New changes, see the installation section**
+The best GNOME Shell extension to use Codexbar. The most used Codexbar port for GNOME. Feel free to contribute and join our community (links below). [**New changes, see the installation section**](https://github.com/InledGroup/codexbar-gnome#recommended-install-from-3pp-store-using-appinstall-or-pkm)
 
 ![CodexBar Panel](<demo.gif>)    
 (TO DO: Update this image)
